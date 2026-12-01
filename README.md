@@ -1,7 +1,7 @@
 I'm Joe. I design and build your products.
 ===========================================================================================================================
 
-<img width="65%" height="auto" alt="Dome piece" src="https://github.com/user-attachments/assets/693a03d2-8d56-44eb-aeb7-30d3657162c9" />
+
 
 Database, API, interface, and the design system underneath. I've done this for twenty years, and I run [Present Day](https://present.day), a design and engineering studio in Brooklyn. **Open to new contracts: [start a project](https://j0e.me/start?from=github).**
 
