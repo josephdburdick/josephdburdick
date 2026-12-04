@@ -12,7 +12,7 @@ Database, API, interface, and the design system underneath. I've done this for t
 * 🗺️ [pooltabl.es](https://pooltabl.es): pool tables and the pros who move them, city by city
 * 🏍️ [Where Is Johnny](https://whereisjohnny.com): a motorcycle trip you can follow
 
-**Client work:** most recently nine months at Assembled, as a top-five contributor in a codebase of more than 10,000 commits. I moved more than 100 product surfaces onto a new page shell and navigation, and wrote the codemods that let a company-wide design token migration finish. More at [j0e.me](https://j0e.me).
+**Client work:** most recently nine months at Assembled, as a top-five contributor in a codebase. I moved more than 100 product surfaces onto a new page shell and navigation, and wrote the codemods that let a company-wide design token migration finish. More at [j0e.me](https://j0e.me).
 
 <!-- LATELY:START -->
 ### 🛠️ Shipped the week of Nov 24 <sub>128 pull requests merged</sub>
