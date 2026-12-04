@@ -24,7 +24,17 @@ Database, API, interface, and the design system underneath. I've done this for t
 
 <p><img src="assets/activity.svg" alt="1,088 pull requests merged in the last 12 weeks, one bar per week" /><br /><sub>1,088 pull requests merged in the last 12 weeks, one bar per week</sub></p>
 
-**📦 On npm:** [`drawer`](https://www.npmjs.com/package/@present-day/drawer) 3.0.1 · 452/wk &nbsp;·&nbsp; [`reveal-row`](https://www.npmjs.com/package/@present-day/reveal-row) 0.4.0 · 40/wk &nbsp;·&nbsp; [`buzz`](https://www.npmjs.com/package/@present-day/buzz) 0.1.1 · 31/wk &nbsp;·&nbsp; [`scroll-area`](https://www.npmjs.com/package/@present-day/scroll-area) 0.1.1 · 20/wk
+### 📦 On npm <sub>7 packages · 1,572 downloads a week</sub>
+
+| Package | What it does | Version | Weekly |
+|---|---|---|--:|
+| [`drawer`](https://www.npmjs.com/package/@present-day/drawer) | A React drawer that moves by native scrolling | 3.1.0 | 748 |
+| [`device`](https://www.npmjs.com/package/@present-day/device) | Phone and tablet frames for screenshots, embedded pages and live content | 0.2.2 | 629 |
+| [`reveal-row`](https://www.npmjs.com/package/@present-day/reveal-row) | Horizontal scroll-to-reveal row for actions on the left, right, or both sides | 0.4.0 | 59 |
+| [`scroll-area`](https://www.npmjs.com/package/@present-day/scroll-area) | A Radix or Base UI scroll area with theme-aware edge fades and shadows | 0.1.1 | 52 |
+| [`buzz`](https://www.npmjs.com/package/@present-day/buzz) | Cross-platform haptic and audio feedback library for web applications | 0.1.1 | 50 |
+| [`carousel`](https://www.npmjs.com/package/@present-day/carousel) | Headless React carousel built on native CSS scroll snap | 0.0.2 | 34 |
+| [`addtohome`](https://www.npmjs.com/package/addtohome) | Checks a site's Home Screen setup from the command line | 0.0.2 | new |
 
 **🦋 Latest post** <sub>[Nov 28](https://bsky.app/profile/j0e.me/post/3n3fgqwla2s27)</sub>
 > @present-day/drawer 3 is out. The whole drawer is now a scroll container, and every snap point is a CSS scroll-snap stop. Your phone scrolls it natively at full frame rate, even while JS is busy.…

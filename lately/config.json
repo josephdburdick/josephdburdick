@@ -42,7 +42,8 @@
         "present-day/reveal-row",
         "present-day/scroll-area",
         "present-day/buzz",
-        "present-day/carousel"
+        "present-day/carousel",
+        "present-day/device"
       ]
     },
     {
@@ -67,7 +68,11 @@
     "@present-day/drawer",
     "@present-day/reveal-row",
     "@present-day/buzz",
-    "@present-day/scroll-area"
+    "@present-day/scroll-area",
+    "@present-day/device",
+    "@present-day/carousel",
+    "addtohome"
   ],
+  "npmMaintainer": "present-day",
   "bluesky": "j0e.me"
 }

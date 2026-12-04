@@ -13,6 +13,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 
 import config from './config.json'
+import { packageNames } from './packages'
 
 type Product = (typeof config.products)[number]
 type MergedPr = { repo: string; title: string; mergedAt: string }
@@ -131,11 +132,15 @@ function productOf(repo: string): Product | undefined {
 }
 
 async function packages() {
+  const search = await getJson<unknown>(
+    `https://registry.npmjs.org/-/v1/search?text=maintainer:${config.npmMaintainer}&size=250`,
+  )
+  const names = packageNames(config.packages, config.npmMaintainer, search)
   return Promise.all(
-    config.packages.map(async (name) => {
+    names.map(async (name) => {
       const [downloads, meta] = await Promise.all([
         getJson<{ downloads: number }>(`https://api.npmjs.org/downloads/point/last-week/${name}`),
-        getJson<{ 'dist-tags': { latest: string }; time: Record<string, string> }>(
+        getJson<{ 'dist-tags': { latest: string }; time: Record<string, string>; description?: unknown }>(
           `https://registry.npmjs.org/${name}`,
         ),
       ])
@@ -146,6 +151,7 @@ async function packages() {
         version,
         publishedAt: version ? (meta?.time?.[version] ?? null) : null,
         weeklyDownloads: typeof downloads?.downloads === 'number' ? downloads.downloads : null,
+        description: typeof meta?.description === 'string' ? meta.description : null,
       }
     }),
   )
