@@ -25,6 +25,7 @@ type Facts = {
     url: string
     version: string | null
     weeklyDownloads: number | null
+    description?: string | null
   }[]
   bluesky: { text: string; date: string; url: string } | null
   listening: {
@@ -108,6 +109,25 @@ function clip(text: string, max: number): string {
   return `${flat.slice(0, max).replace(/\s+\S*$/, '')}…`
 }
 
+/**
+ * A package description as one table cell: its first sentence, cut at a
+ * word boundary before Markdown escaping (so escapes never split), then
+ * escaped so a `|` can't end the cell early.
+ */
+function describe(text: string | null | undefined, max = 90): string {
+  if (!text) return ''
+  let line = text.replace(/\s+/g, ' ').trim().split(/(?<=\.)\s/)[0].replace(/\.$/, '')
+  if (line.length > max) {
+    // Prefer ending on a whole clause; fall back to a word and an ellipsis.
+    const comma = line.lastIndexOf(', ', max)
+    line =
+      comma >= max * 0.4
+        ? line.slice(0, comma)
+        : `${line.slice(0, max + 1).replace(/\s+\S*$/, '').replace(/[\s,;:–—-]+$/, '')}…`
+  }
+  return line.replace(/([\\[\]*_`<>|])/g, '\\$1')
+}
+
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
 }
@@ -134,15 +154,19 @@ export function renderSection(facts: Facts, bullets: string): string {
     .filter((p) => p.version)
     .sort((a, b) => (b.weeklyDownloads ?? 0) - (a.weeklyDownloads ?? 0))
   if (pkgs.length) {
+    const total = pkgs.reduce((sum, p) => sum + (p.weeklyDownloads ?? 0), 0)
     parts.push(
       '',
-      `**📦 On npm:** ${pkgs
-        .map(
-          (p) =>
-            `[\`${p.name.replace('@present-day/', '')}\`](${p.url}) ${p.version}` +
-            (p.weeklyDownloads != null ? ` · ${p.weeklyDownloads.toLocaleString('en-US')}/wk` : ''),
-        )
-        .join(' &nbsp;·&nbsp; ')}`,
+      `### 📦 On npm <sub>${count(pkgs.length, 'package')} · ${total.toLocaleString('en-US')} downloads a week</sub>`,
+      '',
+      '| Package | What it does | Version | Weekly |',
+      '|---|---|---|--:|',
+      ...pkgs.map(
+        (p) =>
+          `| [\`${p.name.replace('@present-day/', '')}\`](${p.url}) | ${describe(p.description)} | ${p.version} | ${
+            p.weeklyDownloads != null ? p.weeklyDownloads.toLocaleString('en-US') : 'new'
+          } |`,
+      ),
     )
   }
 

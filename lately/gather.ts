@@ -140,7 +140,7 @@ async function packages() {
     names.map(async (name) => {
       const [downloads, meta] = await Promise.all([
         getJson<{ downloads: number }>(`https://api.npmjs.org/downloads/point/last-week/${name}`),
-        getJson<{ 'dist-tags': { latest: string }; time: Record<string, string> }>(
+        getJson<{ 'dist-tags': { latest: string }; time: Record<string, string>; description?: unknown }>(
           `https://registry.npmjs.org/${name}`,
         ),
       ])
@@ -151,6 +151,7 @@ async function packages() {
         version,
         publishedAt: version ? (meta?.time?.[version] ?? null) : null,
         weeklyDownloads: typeof downloads?.downloads === 'number' ? downloads.downloads : null,
+        description: typeof meta?.description === 'string' ? meta.description : null,
       }
     }),
   )

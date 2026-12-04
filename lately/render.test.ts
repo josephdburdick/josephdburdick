@@ -15,8 +15,10 @@ const facts = {
   generatedAt: '2026-10-24T13:00:00.000Z',
   weeklyMerged: [3, 0, 5, 1, 0, 2, 4, 0, 1, 2, 30, 1],
   packages: [
-    { name: '@present-day/drawer', url: 'https://www.npmjs.com/package/@present-day/drawer', version: '2.4.0', weeklyDownloads: 1550 },
-    { name: '@present-day/gone', url: 'https://www.npmjs.com/package/@present-day/gone', version: null, weeklyDownloads: null },
+    { name: '@present-day/buzz', url: 'https://www.npmjs.com/package/@present-day/buzz', version: '0.1.1', weeklyDownloads: 31, description: 'Haptic | audio <b>feedback</b> for the [web]' },
+    { name: '@present-day/drawer', url: 'https://www.npmjs.com/package/@present-day/drawer', version: '2.4.0', weeklyDownloads: 1550, description: 'A React drawer that moves by native scrolling. Every snap point is a CSS scroll-snap stop.' },
+    { name: 'addtohome', url: 'https://www.npmjs.com/package/addtohome', version: '0.0.2', weeklyDownloads: null, description: "Checks a site's Home Screen setup from the command line, across every browser and platform people actually use" },
+    { name: '@present-day/gone', url: 'https://www.npmjs.com/package/@present-day/gone', version: null, weeklyDownloads: null, description: null },
   ],
   bluesky: { text: 'Hello *World* 👋', date: '2026-10-14T12:00:00.000Z', url: 'https://bsky.app/profile/j0e.me/post/abc' },
   listening: null,
@@ -87,8 +89,24 @@ describe('renderSection', () => {
     expect(section.endsWith('<!-- LATELY:END -->')).toBe(true)
   })
 
-  it('lists only published packages, with downloads', () => {
-    expect(section).toContain('[`drawer`](https://www.npmjs.com/package/@present-day/drawer) 2.4.0 · 1,550/wk')
+  it('heads the packages with their count and total weekly downloads', () => {
+    expect(section).toContain('### 📦 On npm <sub>3 packages · 1,581 downloads a week</sub>')
+  })
+
+  it('lists published packages in a table, most downloaded first', () => {
+    const rows = section.split('\n').filter((l) => l.startsWith('| ['))
+    expect(rows).toEqual([
+      '| [`drawer`](https://www.npmjs.com/package/@present-day/drawer) | A React drawer that moves by native scrolling | 2.4.0 | 1,550 |',
+      '| [`buzz`](https://www.npmjs.com/package/@present-day/buzz) | Haptic \\| audio \\<b\\>feedback\\</b\\> for the \\[web\\] | 0.1.1 | 31 |',
+      "| [`addtohome`](https://www.npmjs.com/package/addtohome) | Checks a site's Home Screen setup from the command line | 0.0.2 | new |",
+    ])
+    expect(section).toContain('| Package | What it does | Version | Weekly |')
+    const long = renderSection(
+      { ...facts, packages: [{ ...facts.packages[0], description: `Frames ${'very '.repeat(30)}long` }] },
+      good,
+    )
+    expect(long).toMatch(/\| Frames( very)+… \|/)
+    expect(long.split('\n').find((l) => l.startsWith('| ['))!.split(' | ')[1].length).toBeLessThanOrEqual(91)
     expect(section).not.toContain('gone')
   })
 
