@@ -43,7 +43,8 @@
         "present-day/scroll-area",
         "present-day/buzz",
         "present-day/carousel",
-        "present-day/device"
+        "present-day/device",
+        "present-day/animated-number"
       ]
     },
     {
@@ -71,6 +72,7 @@
     "@present-day/scroll-area",
     "@present-day/device",
     "@present-day/carousel",
+    "@present-day/animated-number",
     "addtohome"
   ],
   "npmMaintainer": "present-day",

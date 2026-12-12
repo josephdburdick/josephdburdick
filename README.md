@@ -24,7 +24,7 @@ Database, API, interface, and the design system underneath. I've done this for t
 
 <p><img src="assets/activity.svg" alt="1,174 pull requests merged in the last 12 weeks, one bar per week" /><br /><sub>1,174 pull requests merged in the last 12 weeks, one bar per week</sub></p>
 
-### 📦 On npm <sub>7 packages · 2,619 downloads a week</sub>
+### 📦 On npm <sub>8 packages · 2,801 downloads a week</sub>
 
 | Package | What it does | Version | Weekly |
 |---|---|---|--:|
@@ -34,6 +34,7 @@ Database, API, interface, and the design system underneath. I've done this for t
 | [`scroll-area`](https://www.npmjs.com/package/@present-day/scroll-area) | A Radix or Base UI scroll area with theme-aware edge fades and shadows | 0.2.0 | 226 |
 | [`reveal-row`](https://www.npmjs.com/package/@present-day/reveal-row) | Horizontal scroll-to-reveal row for actions on the left, right, or both sides | 0.4.1 | 222 |
 | [`buzz`](https://www.npmjs.com/package/@present-day/buzz) | Cross-platform haptic and audio feedback library for web applications | 0.1.2 | 204 |
+| [`animated-number`](https://www.npmjs.com/package/@present-day/animated-number) | A React number that animates each digit that changes: fade, roll, or split-flap flip | 0.1.0 | 182 |
 | [`carousel`](https://www.npmjs.com/package/@present-day/carousel) | Headless React carousel built on native CSS scroll snap | 0.0.2 | 32 |
 
 **🦋 Latest post** <sub>[Nov 28](https://bsky.app/profile/j0e.me/post/3n3fgqwla2s27)</sub>
@@ -41,6 +42,3 @@ Database, API, interface, and the design system underneath. I've done this for t
 
 <sub>Drafted every Monday from the week's merged pull requests. I read it before it goes live.</sub>
 <!-- LATELY:END -->
-
-<a href="https://www.github.com/josephdburdick" target="_blank" rel="noreferrer"><img
-src="https://img.shields.io/github/followers/josephdburdick?logo=github&style=for-the-badge&color=0891b2&labelColor=1c1917" /></a>
