@@ -25,6 +25,8 @@ type Facts = {
     url: string
     version: string | null
     weeklyDownloads: number | null
+    /** Downloads since the package was first published; null when npm didn't answer for every year. */
+    totalDownloads?: number | null
     description?: string | null
   }[]
   bluesky: { text: string; date: string; url: string } | null
@@ -136,6 +138,10 @@ function count(n: number, noun: string): string {
   return `${n.toLocaleString('en-US')} ${noun}${n === 1 ? '' : 's'}`
 }
 
+function downloads(n: number | null | undefined): string {
+  return n != null ? n.toLocaleString('en-US') : 'new'
+}
+
 export function renderSection(facts: Facts, bullets: string): string {
   const weeks = facts.weeklyMerged
   const thisWeek = weeks.at(-1) ?? 0
@@ -143,29 +149,34 @@ export function renderSection(facts: Facts, bullets: string): string {
   const caption = `${count(total, 'pull request')} merged in the last ${weeks.length} weeks, one bar per week`
   const parts: string[] = [
     START,
-    `### 🛠️ Shipped the week of ${formatDate(facts.weekOf)} <sub>${count(thisWeek, 'pull request')} merged</sub>`,
+    `### 🛠️ Shipped the week of ${formatDate(facts.weekOf)}`,
+    '',
+    `${count(thisWeek, 'pull request')} merged this week`,
     '',
     bullets.trim(),
     '',
-    `<p><img src="assets/activity.svg" alt="${caption}" /><br /><sub>${caption}</sub></p>`,
+    `<p><img src="assets/activity.svg" alt="${caption}" /><br />${caption}</p>`,
   ]
 
   const pkgs = facts.packages
     .filter((p) => p.version)
     .sort((a, b) => (b.weeklyDownloads ?? 0) - (a.weeklyDownloads ?? 0))
   if (pkgs.length) {
-    const total = pkgs.reduce((sum, p) => sum + (p.weeklyDownloads ?? 0), 0)
+    const weekly = pkgs.reduce((sum, p) => sum + (p.weeklyDownloads ?? 0), 0)
+    const allTime = pkgs.reduce((sum, p) => sum + (p.totalDownloads ?? 0), 0)
     parts.push(
       '',
-      `### 📦 On npm <sub>${count(pkgs.length, 'package')} · ${total.toLocaleString('en-US')} downloads a week</sub>`,
+      '### 📦 On npm',
       '',
-      '| Package | What it does | Version | Weekly |',
-      '|---|---|---|--:|',
+      `${count(pkgs.length, 'package')} · ${weekly.toLocaleString('en-US')} downloads a week · ${allTime.toLocaleString('en-US')} all time`,
+      '',
+      '| Package | What it does | Version | Weekly | Total |',
+      '|---|---|---|--:|--:|',
       ...pkgs.map(
         (p) =>
-          `| [\`${p.name.replace('@present-day/', '')}\`](${p.url}) | ${describe(p.description)} | ${p.version} | ${
-            p.weeklyDownloads != null ? p.weeklyDownloads.toLocaleString('en-US') : 'new'
-          } |`,
+          `| [\`${p.name.replace('@present-day/', '')}\`](${p.url}) | ${describe(p.description)} | ${p.version} | ${downloads(
+            p.weeklyDownloads,
+          )} | ${downloads(p.totalDownloads)} |`,
       ),
     )
   }
@@ -173,7 +184,7 @@ export function renderSection(facts: Facts, bullets: string): string {
   if (facts.bluesky) {
     parts.push(
       '',
-      `**🦋 Latest post** <sub>[${formatDate(facts.bluesky.date)}](${facts.bluesky.url})</sub>`,
+      `**🦋 Latest post** · [${formatDate(facts.bluesky.date)}](${facts.bluesky.url})`,
       `> ${clip(facts.bluesky.text, 200)}`,
     )
   }
@@ -196,7 +207,7 @@ export function renderSection(facts: Facts, bullets: string): string {
 
   parts.push(
     '',
-    "<sub>Drafted every Monday from the week's merged pull requests. I read it before it goes live.</sub>",
+    "_Drafted every Monday from the week's merged pull requests. I read it before it goes live._",
     END,
   )
   return parts.join('\n')

@@ -24,3 +24,27 @@ export function packageNames(configured: string[], maintainer: string, search: u
   }
   return names
 }
+
+const DAY = 24 * 60 * 60 * 1000
+
+/**
+ * Date ranges (`YYYY-MM-DD:YYYY-MM-DD`, both ends inclusive) covering a
+ * package's whole life, for npm's downloads API. npm answers at most 18
+ * months per query, so a lifetime total takes one query per year.
+ */
+export function downloadRanges(created: unknown, now: Date): string[] {
+  const start = typeof created === 'string' ? new Date(created) : null
+  if (!start || Number.isNaN(start.getTime())) return []
+  const day = (d: Date) => d.toISOString().slice(0, 10)
+  const end = day(now)
+  const ranges: string[] = []
+  let from = new Date(`${day(start)}T00:00:00.000Z`)
+  while (day(from) <= end) {
+    const next = new Date(from)
+    next.setUTCFullYear(next.getUTCFullYear() + 1)
+    const to = new Date(next.getTime() - DAY)
+    ranges.push(`${day(from)}:${day(to) < end ? day(to) : end}`)
+    from = next
+  }
+  return ranges
+}
