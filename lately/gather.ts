@@ -13,7 +13,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 
 import config from './config.json'
-import { packageNames } from './packages'
+import { downloadRanges, packageNames } from './packages'
 
 type Product = (typeof config.products)[number]
 type MergedPr = { repo: string; title: string; mergedAt: string }
@@ -131,6 +131,23 @@ function productOf(repo: string): Product | undefined {
   return config.products.find((p) => p.repos.includes(repo))
 }
 
+/** Null unless npm answered for every year, so a failed query never shows as a smaller total. */
+async function lifetimeDownloads(name: string, created: unknown): Promise<number | null> {
+  const ranges = downloadRanges(created, now)
+  if (!ranges.length) return null
+  const counts = await Promise.all(
+    ranges.map((range) =>
+      getJson<{ downloads: number }>(`https://api.npmjs.org/downloads/point/${range}/${name}`),
+    ),
+  )
+  let total = 0
+  for (const res of counts) {
+    if (typeof res?.downloads !== 'number') return null
+    total += res.downloads
+  }
+  return total
+}
+
 async function packages() {
   const search = await getJson<unknown>(
     `https://registry.npmjs.org/-/v1/search?text=maintainer:${config.npmMaintainer}&size=250`,
@@ -145,12 +162,14 @@ async function packages() {
         ),
       ])
       const version = meta?.['dist-tags']?.latest ?? null
+      const totalDownloads = await lifetimeDownloads(name, meta?.time?.created)
       return {
         name,
         url: `https://www.npmjs.com/package/${name}`,
         version,
         publishedAt: version ? (meta?.time?.[version] ?? null) : null,
         weeklyDownloads: typeof downloads?.downloads === 'number' ? downloads.downloads : null,
+        totalDownloads,
         description: typeof meta?.description === 'string' ? meta.description : null,
       }
     }),
