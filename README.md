@@ -9,7 +9,7 @@ Database, API, interface, and the design system underneath. I've done this for t
 
 * ⏱️ [Cue Quest Shot Clock](https://shotclock.cue.quest): the pool timer the whole room can watch, on the [App Store](https://apps.apple.com/us/app/cue-quest-shot-clock/id6824671081) and [Google Play](https://play.google.com/store/apps/details?id=app.cuequest.shotclock)
 * 🎱 [Cue Quest](https://cue.quest): track every match and find your next table, about 5,000 commits in
-* 🗺️ [pooltabl.es](https://pooltabl.es): pool tables and the pros who move them, city by city
+* 🗺️ [Pooltabl.es](https://pooltabl.es): pool tables and the pros who move them, city by city
 * 🏍️ [Where Is Johnny](https://whereisjohnny.com): a motorcycle trip you can follow
 
 **Client work:** most recently nine months at Assembled, as a top-five contributor in a codebase. I moved more than 100 product surfaces onto a new page shell and navigation, and wrote the codemods that let a company-wide design token migration finish. More at [j0e.me](https://j0e.me).
@@ -22,7 +22,7 @@ Database, API, interface, and the design system underneath. I've done this for t
 - 🎱 **[Cue Quest](https://cue.quest)**: now on the App Store and Google Play, with a home screen widget and rematches with the same teams
 - 📦 **[Open-source React packages](https://www.npmjs.com/org/present-day)**: new animated-number package rolls or flips digits, and the drawer handles the Android keyboard closing
 - 👷‍♂️ **[Present Day](https://present.day)**: new About page, plus a log post on going from "you don't need native" to the App Store
-- 🗺️ **[pooltabl.es](https://pooltabl.es)**: new Seattle and Detroit guides for pool table repair, assembly and sales
+- 🗺️ **[Pooltabl.es](https://pooltabl.es)**: new Seattle and Detroit guides for pool table repair, assembly and sales
 
 <p><img src="assets/activity.svg" alt="1,315 pull requests merged in the last 12 weeks, one bar per week" /><br />1,315 pull requests merged in the last 12 weeks, one bar per week</p>
 
