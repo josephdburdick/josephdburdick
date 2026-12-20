@@ -28,7 +28,7 @@ Database, API, interface, and the design system underneath. I've done this for t
 
 ### 📦 On npm
 
-8 packages · 2,394 downloads a week · 20,510 all time
+9 packages · 2,394 downloads a week · 20,510 all time
 
 | Package | What it does | Version | Weekly | Total |
 |---|---|---|--:|--:|
@@ -40,6 +40,7 @@ Database, API, interface, and the design system underneath. I've done this for t
 | [`buzz`](https://www.npmjs.com/package/@present-day/buzz) | Cross-platform haptic and audio feedback library for web applications | 0.1.2 | 151 | 3,719 |
 | [`addtohome`](https://www.npmjs.com/package/addtohome) | Checks a site's Home Screen setup from the command line | 0.0.2 | 45 | 545 |
 | [`carousel`](https://www.npmjs.com/package/@present-day/carousel) | Headless React carousel built on native CSS scroll snap | 0.0.2 | 41 | 558 |
+| [`sheet-stack`](https://www.npmjs.com/package/@present-day/sheet-stack) | Sheets that close on Back | 0.1.0 | new | new |
 
 **🦋 Latest post** · [Dec 14](https://bsky.app/profile/j0e.me/post/3n4ny76sttc2n)
 > Last year I wrote "You Probably Don't Need Native." This week Cue Quest went live on the app stores. It's still a web app: a native shell around app.cue.quest, plus a home screen widget and real…
