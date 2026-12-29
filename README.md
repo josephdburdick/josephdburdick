@@ -15,34 +15,34 @@ Database, API, interface, and the design system underneath. I've done this for t
 **Client work:** most recently nine months at Assembled, as a top-five contributor in a codebase. I moved more than 100 product surfaces onto a new page shell and navigation, and wrote the codemods that let a company-wide design token migration finish. More at [j0e.me](https://j0e.me).
 
 <!-- LATELY:START -->
-### 🛠️ Shipped the week of Dec 14
+### 🛠️ Shipped the week of Dec 21
 
-212 pull requests merged this week
+187 pull requests merged this week
 
-- 🎱 **[Cue Quest](https://cue.quest)**: watch apps ship in 1.1, plus live emoji reactions on matches and a win rate ring
-- 🗺️ **[Pooltabl.es](https://pooltabl.es)**: city hubs and guides now end in a cost estimate you can send as a quote request
-- 📦 **[Open-source React packages](https://www.npmjs.com/org/present-day)**: new Back-button packages close the top sheet, and drawer scrolls by keyboard
-- 👀 **[j0e.me](https://j0e.me)**: bottom menu on phones, offline pages and a permalink page for every post
+- 🎱 **[Cue Quest](https://cue.quest)**: a rules sheet for each game, confetti when a match ends, and a green band for a running game on phones
+- ⏱️ **[Cue Quest Shot Clock](https://shotclock.cue.quest)**: run the shot clock from an Apple Watch or Wear OS watch, or practice alone from the wrist
+- 🗺️ **[Pooltabl.es](https://pooltabl.es)**: sign up for a weekly email of new table listings in your city, and see sold listings kept up
+- 📦 **[Open-source React packages](https://www.npmjs.com/org/present-day)**: drawer 3.3 adds Trigger and Close parts, plus focusOnOpen and keyboardExpand options
+- 👀 **[j0e.me](https://j0e.me)**: every shipped app and client project now has its own page
 
-<p><img src="assets/activity.svg" alt="1,423 pull requests merged in the last 12 weeks, one bar per week" /><br />1,423 pull requests merged in the last 12 weeks, one bar per week</p>
+<p><img src="assets/activity.svg" alt="1,488 pull requests merged in the last 12 weeks, one bar per week" /><br />1,488 pull requests merged in the last 12 weeks, one bar per week</p>
 
 ### 📦 On npm
 
-11 packages · 3,907 downloads a week · 24,115 all time
+10 packages · 8,057 downloads a week · 31,992 all time
 
 | Package | What it does | Version | Weekly | Total |
 |---|---|---|--:|--:|
-| [`carousel`](https://www.npmjs.com/package/@present-day/carousel) | Headless React carousel built on native CSS scroll snap | 0.0.6 | 862 | 1,408 |
-| [`drawer`](https://www.npmjs.com/package/@present-day/drawer) | A React drawer that moves by native scrolling | 3.2.4 | 778 | 9,230 |
-| [`scroll-area`](https://www.npmjs.com/package/@present-day/scroll-area) | A Radix or Base UI scroll area with theme-aware edge fades and shadows | 0.3.1 | 680 | 1,410 |
-| [`reveal-row`](https://www.npmjs.com/package/@present-day/reveal-row) | Horizontal scroll-to-reveal row for actions on the left, right, or both sides | 0.4.3 | 507 | 5,243 |
-| [`buzz`](https://www.npmjs.com/package/@present-day/buzz) | Cross-platform haptic and audio feedback library for web applications | 0.1.3 | 288 | 3,985 |
-| [`addtohome`](https://www.npmjs.com/package/addtohome) | Checks a site's Home Screen setup and adds its addtohome.com guide, from the command line | 0.1.0 | 271 | 798 |
-| [`device`](https://www.npmjs.com/package/@present-day/device) | Phone and tablet frames for screenshots, embedded pages and live content | 0.2.3 | 251 | 1,494 |
-| [`sheet-stack`](https://www.npmjs.com/package/@present-day/sheet-stack) | Sheets that close on Back | 0.1.0 | 180 | 180 |
-| [`animated-number`](https://www.npmjs.com/package/@present-day/animated-number) | A React number that animates each digit that changes: fade, roll, or split-flap flip | 0.1.0 | 90 | 367 |
-| [`drill-down`](https://www.npmjs.com/package/@present-day/drill-down) | Drill-down side panels for React, with Back built in | 0.3.0 | new | new |
-| [`back-stack`](https://www.npmjs.com/package/@present-day/back-stack) | Back closes the top overlay | 0.1.1 | new | new |
+| [`back-stack`](https://www.npmjs.com/package/@present-day/back-stack) | Back closes the top overlay | 0.1.6 | 1,916 | 1,916 |
+| [`drill-down`](https://www.npmjs.com/package/@present-day/drill-down) | Drill-down side panels for React, with Back built in | 0.4.2 | 1,647 | 1,647 |
+| [`device`](https://www.npmjs.com/package/@present-day/device) | Phone and tablet frames for screenshots, embedded pages and live content | 0.2.6 | 1,024 | 2,518 |
+| [`carousel`](https://www.npmjs.com/package/@present-day/carousel) | Headless React carousel built on native CSS scroll snap | 0.0.9 | 743 | 2,151 |
+| [`drawer`](https://www.npmjs.com/package/@present-day/drawer) | A React drawer that moves by native scrolling | 3.3.1 | 645 | 9,875 |
+| [`reveal-row`](https://www.npmjs.com/package/@present-day/reveal-row) | Horizontal scroll-to-reveal row for actions on the left, right, or both sides | 0.4.5 | 596 | 5,839 |
+| [`buzz`](https://www.npmjs.com/package/@present-day/buzz) | Cross-platform haptic and audio feedback library for web applications | 0.1.5 | 590 | 4,575 |
+| [`scroll-area`](https://www.npmjs.com/package/@present-day/scroll-area) | A Radix or Base UI scroll area with theme-aware edge fades and shadows | 0.3.2 | 496 | 1,906 |
+| [`animated-number`](https://www.npmjs.com/package/@present-day/animated-number) | A React number that animates each digit that changes: fade, roll, or split-flap flip | 0.1.2 | 364 | 731 |
+| [`addtohome`](https://www.npmjs.com/package/addtohome) | Checks a site's Home Screen setup and adds its addtohome.com guide, from the command line | 0.1.0 | 36 | 834 |
 
 **🦋 Latest post** · [Dec 14](https://bsky.app/profile/j0e.me/post/3n4ny76sttc2n)
 > Last year I wrote "You Probably Don't Need Native." This week Cue Quest went live on the app stores. It's still a web app: a native shell around app.cue.quest, plus a home screen widget and real…
