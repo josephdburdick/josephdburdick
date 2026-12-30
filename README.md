@@ -29,7 +29,7 @@ Database, API, interface, and the design system underneath. I've done this for t
 
 ### 📦 On npm
 
-10 packages · 8,057 downloads a week · 31,992 all time
+11 packages · 8,057 downloads a week · 31,992 all time
 
 | Package | What it does | Version | Weekly | Total |
 |---|---|---|--:|--:|
@@ -43,6 +43,7 @@ Database, API, interface, and the design system underneath. I've done this for t
 | [`scroll-area`](https://www.npmjs.com/package/@present-day/scroll-area) | A Radix or Base UI scroll area with theme-aware edge fades and shadows | 0.3.2 | 496 | 1,906 |
 | [`animated-number`](https://www.npmjs.com/package/@present-day/animated-number) | A React number that animates each digit that changes: fade, roll, or split-flap flip | 0.1.2 | 364 | 731 |
 | [`addtohome`](https://www.npmjs.com/package/addtohome) | Checks a site's Home Screen setup and adds its addtohome.com guide, from the command line | 0.1.0 | 36 | 834 |
+| [`reactions`](https://www.npmjs.com/package/@present-day/reactions) | Emoji reactions for the web: a tap that pops and floats up from under the thumb | 0.1.0 | new | new |
 
 **🦋 Latest post** · [Dec 14](https://bsky.app/profile/j0e.me/post/3n4ny76sttc2n)
 > Last year I wrote "You Probably Don't Need Native." This week Cue Quest went live on the app stores. It's still a web app: a native shell around app.cue.quest, plus a home screen widget and real…

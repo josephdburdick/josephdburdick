@@ -44,7 +44,10 @@
         "present-day/buzz",
         "present-day/carousel",
         "present-day/device",
-        "present-day/animated-number"
+        "present-day/animated-number",
+        "present-day/reactions",
+        "present-day/back-stack",
+        "present-day/drill-down"
       ]
     },
     {
@@ -73,6 +76,9 @@
     "@present-day/device",
     "@present-day/carousel",
     "@present-day/animated-number",
+    "@present-day/reactions",
+    "@present-day/back-stack",
+    "@present-day/drill-down",
     "addtohome"
   ],
   "npmMaintainer": "present-day",
